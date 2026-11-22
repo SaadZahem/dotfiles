@@ -3,6 +3,9 @@
 # This script is located in my `.local/bin` and it uses `pdftotext`
 map <C-y> exec 'zathura-yank "$FILE"'
 
+# Copy File name without the extension
+map y exec 'env file="$FILE" sh -c "echo $file | sed -e s#^.*/## -e s%.pdf%% | xclip -selection clipboard"'
+
 # Take a screenshot of the current page
 #
 # This interacts with i3 to make the window fullscreen
