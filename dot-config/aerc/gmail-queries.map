@@ -1,0 +1,8 @@
+Inbox=tag:inbox and not tag:trash and not tag:spam
+Unread=tag:unread
+Starred=tag:flagged
+Sent=tag:sent
+Drafts=tag:draft
+Archive=not tag:inbox and not tag:trash and not tag:spam
+Trash=tag:trash
+Spam=tag:spam
