@@ -19,6 +19,8 @@ export WM=i3
 export WINEPREFIX="$HOME/.wine"
 export C="$WINEPREFIX/drive_c"
 export TELEGRAM_DESKTOP="$HOME/Downloads/Telegram Desktop"
+export OBSIDIAN_MAIN="$HOME/mnt/obsidian-main"
+export OBSIDIAN_TEST="$HOME/mnt/obsidian-test"
 export PROJECTS="$HOME/dev/projects"
 export SILE_BIN="$PROJECTS/sile/sile"
 
