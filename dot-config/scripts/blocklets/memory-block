@@ -11,11 +11,13 @@ read -r full_text used_percent < <(free -m | awk '/Mem:/ {printf "%.2fG/%.2fG %d
 
 # 3. Output for i3blocks: full text, short text
 echo "$full_text ($used_percent%)"
-echo "$full_text"
+echo "$used_percent"
 
 # 4. Color logic
-if [[ "$used_percent" -ge 90 ]]; then
+if [[ "$used_percent" -ge 85 ]]
+then
     echo "#FF0000" # Red
-elif [[ "$used_percent" -ge 80 ]]; then
+elif [[ "$used_percent" -ge 70 ]]
+then
     echo "#FFA500" # Orange
 fi
