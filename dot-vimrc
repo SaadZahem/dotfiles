@@ -2,9 +2,6 @@ source $VIMRUNTIME/defaults.vim
 syntax on
 filetype plugin indent on
 
-" Settings for sile, synctex, and latex
-runtime typesetting.vim
-
 " set et ts=4 sw=4 sts=4
 set expandtab
 set tabstop=4

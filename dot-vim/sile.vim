@@ -1,3 +1,6 @@
+" Settings for sile, synctex, and latex
+
+" Run `zathura --synctex-forward <line>:<column>:<sourcefile> <syncpdf>`
 function! s:SyncPdf () abort
   let l:pdf = get(b:, 'syncpdf', get(g:, 'syncpdf', expand('%:r') . '.pdf'))
   if !filereadable(l:pdf)
@@ -17,7 +20,7 @@ endfunction
 
 nnoremap <silent> <F5> :<C-u>call <SID>SyncPdf()<CR>
 
-
+" Run `sile --synctex <sourcefile>`
 function! s:CompileSile () abort
   let l:dir = expand('%:p:h')
   let l:file = expand('%:t')
