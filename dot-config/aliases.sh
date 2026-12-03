@@ -22,18 +22,17 @@ rr() {
     cd $dir
     rm $file
 }
-pcurlloop() {
-    local response_cache=
-    while true
-    do
-        local response=$(pcurl -s)
-        if [[ $response != $response_cache ]]
-        then
-            date
-            echo $response
-            local response_cache=$response
+loop() {
+    local interval=$1 previous= current
+    shift
+
+    while :; do
+        current=$("$@")
+        if [[ -n $current && $current != "$previous" ]]; then
+            printf '%s\n' "$current"
+            previous=$current
         fi
-        sleep ${1:-6}
+        sleep "$interval"
     done
 }
 stderr() {
