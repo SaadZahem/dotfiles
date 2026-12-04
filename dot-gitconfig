@@ -20,7 +20,7 @@
 
     ; find commit, tag, or branch
     grep = log --pretty=format:'%C(yellow)%h %Cblue%ad %Creset%s%Cgreen [%cn] %Cred%d' --decorate --date=short --grep
-    search = log --pretty=format:'%C(yellow)%h %Cblue%ad %Creset%s%Cgreen [%cn] %Cred%d' --decorate --date=short -S
+    fc = log --pretty=format:'%C(yellow)%h %Cblue%ad %Creset%s%Cgreen [%cn] %Cred%d' --decorate --date=short -S
     ft = describe --always --contains
     fb = branch -a --contains
     not-merged = !(git branch && git branch --merged) | sort | uniq -u
