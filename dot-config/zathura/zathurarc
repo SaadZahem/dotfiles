@@ -17,6 +17,10 @@ map <F12> exec zathura-copy
 map i exec 'zathura-vim "$FILE" "$PAGE"'
 map u exec 'zathura-vim "$FILE"'
 
+# Narrate (and stop) pdf contents
+map e exec 'zathura-speak "$FILE" "$PAGE"'
+map E exec zathura-speak
+
 # Open in Xournal++
 #
 # Xournal++ will try to open .xopp file if it exists in the same directory
