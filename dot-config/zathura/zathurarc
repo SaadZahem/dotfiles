@@ -18,7 +18,7 @@ map i exec 'zathura-vim "$FILE" "$PAGE"'
 map u exec 'zathura-vim "$FILE"'
 
 # Narrate (and stop) pdf contents
-map e exec 'zathura-speak "$FILE" "$PAGE"'
+map e exec 'zathura-speak "$FILE" "$PAGE" "$DBUS"'
 map E exec zathura-speak
 
 # Open in Xournal++
