@@ -1,18 +1,25 @@
 # Extract all the text of the currently opened pdf file to the clipboard
 #
 # This script is located in my `.local/bin` and it uses `pdftotext`
-map <C-y> exec 'zathura-yank "$FILE"'
+map T exec 'zathura-yank "$FILE"'
+
+# Copy File name without the extension
+map Y exec 'env file="$FILE" sh -c "echo $file | sed -e s#^.*/## -e s%.pdf%% | xclip -selection clipboard"'
 
 # Take a screenshot of the current page
 #
 # This interacts with i3 to make the window fullscreen
 # Then it uses Magick to capture the screen
 # Then exits fullscreen again
-map <C-c> exec zathura-copy
+map <F12> exec zathura-copy
 
 # Open the corresponding vim note
 map i exec 'zathura-vim "$FILE" "$PAGE"'
 map u exec 'zathura-vim "$FILE"'
+
+# Narrate (and stop) pdf contents
+map e exec 'zathura-speak "$FILE" "$PAGE" "$DBUS"'
+map E exec zathura-speak
 
 # Open in Xournal++
 #

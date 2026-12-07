@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+self=$0
+file="${file:-$1}"
+page="${page:-$2}"
+dbus="${dbus:-$3}"
+
+if [[ -z $file ]]; then
+    grep $self <(ps aux) | awk 'NR==1 {print $2}' | xargs kill -9
+    notify-send kill $self
+    spd-say --cancel
+    exit 0
+fi
+
+for i in $(seq $page $(pdfinfo "$file" | grep ^Pages | tr -d ' ' | cut -d: -f2))
+do
+    spd-say --wait "$(pdftotext -f $i -l $i "$file" -)"
+    busctl --user call "$dbus" /org/pwmt/zathura org.pwmt.zathura GotoPage u $i
+done

@@ -75,3 +75,10 @@ yt-cut() {
     --force-keyframes-at-cuts \
     "$1"
 }
+
+pdfmerge() {
+    local index="${1:-index}.txt"
+    local prefix=${2:-$TELEGRAM_DESKTOP}
+    sh -c "pdfunite $(while IFS= read -r line; do test -n "$line" && echo -n "\"$prefix/$line.pdf\" "; done < $index) united.pdf"
+    gs -dBATCH -dNOPAUSE -q -sDEVICE=pdfwrite -sOutputFile=fixed.pdf united.pdf
+}
