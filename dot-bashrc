@@ -8,7 +8,14 @@
 source ~/.config/aliases.sh
 PS1='[\u@\h \W]\$ '
 
-export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+export JAVA_HOME=/usr/lib/jvm/default
+export ANDROID_HOME="/opt/android-sdk"
+export ANDROID_SDK_ROOT="/opt/android-sdk"
+export PATH="$JAVA_HOME/bin:$PATH"
+export PATH="$HOME/.android/bin:$PATH"
+export PATH="$HOME/dev/flutter/latest/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 export EDITOR=/usr/bin/vim
 export TERMINAL=terminator
 export PAGER=less
